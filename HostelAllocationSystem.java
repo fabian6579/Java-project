@@ -1,48 +1,36 @@
 import java.io.*;
 import java.util.*;
-
-// Student class
 class Student {
     int id;
     String name;
-
     Student(int id, String name) {
         this.id = id;
         this.name = name;
     }
-
     public String toString() {
         return id + " - " + name;
     }
 }
-
-// Room class
 class Room {
     int roomNumber;
     String type;
     int capacity;
     ArrayList<Student> occupants;
-
-    // Constructor 1
     Room(int roomNumber) {
         this.roomNumber = roomNumber;
         this.type = "Single";
         this.capacity = 1;
         this.occupants = new ArrayList<>();
     }
-
-    // Constructor 2 (Overloaded)
     Room(int roomNumber, String type, int capacity) {
         this.roomNumber = roomNumber;
         this.type = type;
         this.capacity = capacity;
         this.occupants = new ArrayList<>();
     }
-
     boolean isAvailable() {
         return occupants.size() < capacity;
     }
-
     void addStudent(Student s) {
         if (isAvailable()) {
             occupants.add(s);
@@ -51,13 +39,10 @@ class Room {
             System.out.println(" Room " + roomNumber + " is already full!");
         }
     }
-
     public String toString() {
         return "Room " + roomNumber + " (" + type + ", capacity " + capacity + ") Occupants: " + occupants;
     }
 }
-
-// Warden class
 class Warden {
     ArrayList<Room> rooms = new ArrayList<>();
     ArrayList<Student> students = new ArrayList<>();
@@ -110,8 +95,6 @@ class Warden {
         }
     }
 }
-
-// Main class
 public class HostelAllocationSystem {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -128,10 +111,9 @@ public class HostelAllocationSystem {
             int cap = sc.nextInt();
             warden.addRoom(new Room(rno, type, cap));
         }
-
         System.out.print("\nEnter number of students: ");
         int stuCount = sc.nextInt();
-        sc.nextLine(); // consume newline
+        sc.nextLine();
         for (int i = 0; i < stuCount; i++) {
             System.out.print("Enter student ID: ");
             int id = sc.nextInt();
@@ -140,8 +122,6 @@ public class HostelAllocationSystem {
             String name = sc.nextLine();
             warden.addStudent(new Student(id, name));
         }
-
-        // Menu-driven system
         int choice;
         do {
             System.out.println("\n===== Hostel Allocation Menu =====");
@@ -151,7 +131,6 @@ public class HostelAllocationSystem {
             System.out.println("4. Exit");
             System.out.print("Enter choice: ");
             choice = sc.nextInt();
-
             switch (choice) {
                 case 1:
                     System.out.print("Enter Student ID to allot: ");
